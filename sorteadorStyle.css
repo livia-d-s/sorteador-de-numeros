@@ -1,0 +1,116 @@
+* {
+    outline: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+body {
+    background-color: rgb(0, 0, 0);
+}
+
+.gifDadoGirando {
+    width: 200px;
+    display: block;
+    margin: -20px auto;
+    margin-bottom: 0px;
+}
+
+main {
+    width: 300px;
+    color: aliceblue;
+    margin: 0 auto;
+    padding-top: 5%;
+}
+
+h1 {
+    color: aliceblue;
+   text-align: center;
+   display: inline-block;
+   font-size: 55px;
+   cursor: default;
+}
+
+p {
+   color: rgba(255, 255, 255, 0.867);
+   font-size: 34px;
+   font-weight: 400;
+   text-align: center;
+   margin-bottom: 20px;
+   margin-top: 45px;
+   cursor: default;
+}
+
+.inputs {
+    background: aliceblue;
+    font-size: 28px;
+   font-weight: 100;
+    border: 1px solid #0a0a0a;
+    border-radius: 4px;
+    width: 30%;
+    appearance: none;
+    margin-left: 10%;
+    margin-bottom: 5px;
+    padding: 15px;
+}
+
+.botaozin{ 
+    cursor: pointer;
+    background-color: rgb(215, 215, 215);
+    border-radius: 10%;
+}
+
+
+/* 1. Garante que os blocos principais fiquem centralizados na página */
+body {
+    /* Mantenha seu background e cores, mas garanta que estas 
+       propriedades de alinhamento estejam presentes */
+    display: flex;
+    flex-direction: column; /* Coloca os elementos um abaixo do outro */
+    align-items: center;    /* Centraliza tudo horizontalmente */
+    justify-content: center; /* Tenta centralizar na vertical */
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* 2. Centraliza o conteúdo dentro da div de sorteio */
+.sortearDiv {
+    text-align: center; /* Garante que o texto e os inputs fiquem centralizados */
+}
+
+/* 3. Ajusta os inputs para um alinhamento limpo */
+.inputs {
+    /* Mantém todo o seu design de cores, bordas, etc. */
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 8px;
+    width: 120px;
+    padding: 15px;
+    font-size: 1.2rem;
+    color: #FFFFFF;
+    text-align: center;
+
+    /* A MUDANÇA PRINCIPAL ESTÁ AQUI: */
+    /* Remove margens antigas e aplica um espaçamento simples e consistente */
+    margin-top: 10px; /* Espaço acima dos inputs */
+    margin-bottom: 20px; /* Espaço abaixo dos inputs */
+    margin-left: 5px; /* Pequeno espaço entre eles */
+    margin-right: 5px; /* Pequeno espaço entre eles */
+}
+
+/* 4. Garante que o botão também respeite o fluxo central */
+.botaozin {
+    /* Mantém todo o seu design de cores, fontes, etc. */
+    background-color: #8A2BE2;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    width: 260px; /* Largura correspondente aos 2 inputs + espaçamento */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    
+    /* Remove qualquer margem antiga que possa desalinhá-lo */
+    margin-top: 10px;
+}
