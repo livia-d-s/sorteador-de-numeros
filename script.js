@@ -10,4 +10,17 @@ function aoclicar(input1, input2) {
 
    const showResult= document.querySelector (".paragrafo-vazio")
    showResult.textContent = result
+
+   if (result >0) {
+    const botaoSortearNovamente = document.querySelector(".botaozin")
+
+   botaoSortearNovamente.innerHTML = (`Sortear novamente`)
+   }
+
+   if (min===0 && max === 0) {
+    showResult.innerHTML = (`Digite um valor válido`)
+    showResult.style.color = "#ff0000ff";
+
+    return
+   }
 }

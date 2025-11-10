@@ -1,116 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Roboto+Mono:wght@400;700&family=Roboto+Flex:wght@400;500;700&display=swap');
+
 * {
     outline: none;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Times New Roman', Times, serif;
 }
 
 body {
-    background-color: rgb(0, 0, 0);
+    background: radial-gradient(circle at top, #080010 0%, #000 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow: hidden;
 }
 
-.gifDadoGirando {
-    width: 200px;
-    display: block;
-    margin: -20px auto;
-    margin-bottom: 0px;
+body::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(138,43,226,0.08), transparent 70%);
+    animation: glowPulse 6s infinite alternate;
+    z-index: 0;
+}
+
+@keyframes glowPulse {
+    from { opacity: 0.2; transform: scale(1); }
+    to { opacity: 0.5; transform: scale(1.2); }
 }
 
 main {
-    width: 300px;
-    color: aliceblue;
-    margin: 0 auto;
-    padding-top: 5%;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.gifDadoGirando {
+    width: 180px;
+    margin: -20px auto 0;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(168,85,247,0.6));
+    transition: transform 0.3s ease;
+}
+
+.gifDadoGirando:hover {
+    transform: rotate(5deg) scale(1.05);
 }
 
 h1 {
-    color: aliceblue;
-   text-align: center;
-   display: inline-block;
-   font-size: 55px;
-   cursor: default;
+    font-family: 'Sora', sans-serif;
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    background: linear-gradient(90deg, #ffffff, #b78aff, #5b5fff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 25px rgba(168,85,247,0.7);
+    cursor: default;
+    margin-top: 10px;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+h1:hover {
+    transform: scale(1.02);
+    text-shadow: 0 0 40px rgba(168,85,247,0.9), 0 0 70px rgba(91,95,255,0.6);
 }
 
 p {
-   color: rgba(255, 255, 255, 0.867);
-   font-size: 34px;
-   font-weight: 400;
-   text-align: center;
-   margin-bottom: 20px;
-   margin-top: 45px;
-   cursor: default;
+    font-family: 'Roboto Flex', sans-serif;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 45px;
+    letter-spacing: 1px;
+    cursor: default;
 }
 
-.inputs {
-    background: aliceblue;
-    font-size: 28px;
-   font-weight: 100;
-    border: 1px solid #0a0a0a;
-    border-radius: 4px;
-    width: 30%;
-    appearance: none;
-    margin-left: 10%;
-    margin-bottom: 5px;
-    padding: 15px;
-}
-
-.botaozin{ 
-    cursor: pointer;
-    background-color: rgb(215, 215, 215);
-    border-radius: 10%;
-}
-
-
-/* 1. Garante que os blocos principais fiquem centralizados na página */
-body {
-    /* Mantenha seu background e cores, mas garanta que estas 
-       propriedades de alinhamento estejam presentes */
-    display: flex;
-    flex-direction: column; /* Coloca os elementos um abaixo do outro */
-    align-items: center;    /* Centraliza tudo horizontalmente */
-    justify-content: center; /* Tenta centralizar na vertical */
-    min-height: 100vh;
-    padding: 20px;
-}
-
-/* 2. Centraliza o conteúdo dentro da div de sorteio */
 .sortearDiv {
-    text-align: center; /* Garante que o texto e os inputs fiquem centralizados */
+    text-align: center;
+    position: relative;
+    z-index: 1;
 }
 
-/* 3. Ajusta os inputs para um alinhamento limpo */
 .inputs {
-    /* Mantém todo o seu design de cores, bordas, etc. */
-    background: #2a2a2a;
-    border: 1px solid #444;
-    border-radius: 8px;
+    font-family: 'Roboto Mono', monospace;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(138,43,226,0.4);
+    border-radius: 10px;
     width: 120px;
     padding: 15px;
     font-size: 1.2rem;
     color: #FFFFFF;
     text-align: center;
-
-    /* A MUDANÇA PRINCIPAL ESTÁ AQUI: */
-    /* Remove margens antigas e aplica um espaçamento simples e consistente */
-    margin-top: 10px; /* Espaço acima dos inputs */
-    margin-bottom: 20px; /* Espaço abaixo dos inputs */
-    margin-left: 5px; /* Pequeno espaço entre eles */
-    margin-right: 5px; /* Pequeno espaço entre eles */
+    margin: 10px 5px 20px;
+    box-shadow: 0 0 10px rgba(138,43,226,0.3);
+    transition: all 0.3s ease;
 }
 
-/* 4. Garante que o botão também respeite o fluxo central */
+.inputs:focus {
+    border-color: #8A2BE2;
+    box-shadow: 0 0 20px rgba(138,43,226,0.7);
+    transform: scale(1.05);
+}
+
 .botaozin {
-    /* Mantém todo o seu design de cores, fontes, etc. */
-    background-color: #8A2BE2;
+    font-family: 'Roboto Flex', sans-serif;
+    cursor: pointer;
+    background: linear-gradient(90deg, #8A2BE2, #3b82f6);
     color: #FFFFFF;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 15px 30px;
-    font-size: 1.2rem;
-    width: 260px; /* Largura correspondente aos 2 inputs + espaçamento */
-    transition: background-color 0.3s ease, transform 0.2s ease;
-    
-    /* Remove qualquer margem antiga que possa desalinhá-lo */
+    font-size: 1.3rem;
+    font-weight: 700;
+    width: 260px;
+    box-shadow: 0 0 20px #8a2be266;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+.botaozin:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 30px rgba(138,43,226,0.8), 0 0 50px rgba(59,130,246,0.5);
+}
+
+.botaozin:active {
+    background-color: #4a1979a4;
+}
+
+.paragrafo-vazio {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 2.8rem;
+    color: #a855f7;
+    text-shadow: 0 0 15px rgba(168,85,247,0.8);
     margin-top: 10px;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
 }
